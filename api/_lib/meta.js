@@ -74,6 +74,33 @@ async function mediaFromCampaign(campaignId) {
   return '';
 }
 
+async function findInIgUser(ig) {
+  let page = await graph(`${ig}/media`, { fields: 'id,shortcode,permalink', limit: 100 });
+  for (let i = 0; i < 5; i++) {
+    const hit = (page.data || []).find(m => m.shortcode === CONFIG.shortcode || (m.permalink || '').includes(CONFIG.shortcode));
+    if (hit) return hit.id;
+    if (!page.paging || !page.paging.next) break;
+    page = await graph(page.paging.next);
+  }
+  return '';
+}
+
+// La cuenta de Instagram que publica el anuncio suele ser la misma del reel.
+async function mediaFromAdActor(campaignId) {
+  const ads = await graph(`${campaignId}/ads`, { fields: 'creative{instagram_user_id,effective_instagram_media_id}', limit: 25 });
+  const seen = new Set();
+  for (const ad of ads.data || []) {
+    const cr = ad.creative || {};
+    let ig = cr.instagram_user_id;
+    if (!ig && cr.effective_instagram_media_id) ig = (await graph(cr.effective_instagram_media_id, { fields: 'owner' }).catch(() => ({}))).owner?.id;
+    if (!ig || seen.has(ig)) continue;
+    seen.add(ig);
+    const id = await findInIgUser(ig).catch(() => '');
+    if (id) return id;
+  }
+  return '';
+}
+
 async function mediaFromPages() {
   const pages = await graphAll('me/accounts', { fields: 'instagram_business_account', limit: 100 }, 500);
   for (const p of pages) {
@@ -91,12 +118,12 @@ async function mediaFromPages() {
 }
 
 export async function resolveIds({ needCampaign = true } = {}) {
-  if (Date.now() - cache.at < 6 * 3600e3 && cache.mediaId && (cache.campaignId || !needCampaign)) return cache;
+  if (Date.now() - cache.at < (cache.organicId ? 6 * 3600e3 : 10 * 60e3) && cache.mediaId && (cache.campaignId || !needCampaign)) return cache;
   let campaignId = '';
   try { campaignId = await findCampaign(); } catch (e) { if (needCampaign || e.code === 'NO_TOKEN') throw e; }
   // El anuncio puede usar una publicación propia (distinta del reel orgánico): se leen las dos.
   const adMediaId = campaignId ? await mediaFromCampaign(campaignId).catch(() => '') : '';
-  const organicId = CONFIG.mediaId || await mediaFromPages().catch(() => '');
+  const organicId = CONFIG.mediaId || (campaignId ? await mediaFromAdActor(campaignId).catch(() => '') : '') || await mediaFromPages().catch(() => '');
   const mediaIds = [...new Set([adMediaId, organicId].filter(Boolean))];
   if (!mediaIds.length) throw new MetaError('No encuentro el reel con este token. Añade IG_MEDIA_ID en Vercel o asigna la cuenta de Instagram al usuario del sistema.', 404, 'NO_MEDIA');
   cache = { at: Date.now(), campaignId, mediaId: mediaIds[0], mediaIds, adMediaId, organicId };
