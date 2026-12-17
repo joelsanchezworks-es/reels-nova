@@ -68,6 +68,7 @@ export default async function handler(req, res) {
         plays: act(t.video_play_actions),
         views3s: act(t.actions, 'video_view'),
         thruplays: act(t.video_thruplay_watched_actions) ?? 0,
+        adComments: act(t.actions, 'comment') ?? 0,
         costPerThruplay: act(t.cost_per_thruplay),
         p25: act(t.video_p25_watched_actions),
         p50: act(t.video_p50_watched_actions),
