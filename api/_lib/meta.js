@@ -5,8 +5,8 @@ const BASE = `https://graph.facebook.com/${VERSION}`;
 
 export const CONFIG = {
   shortcode: process.env.REEL_SHORTCODE || 'DhC0fKYgzFA',
-  campaignId: process.env.META_CAMPAIGN_ID || '',
-  adAccountId: (process.env.META_AD_ACCOUNT_ID || '').replace(/^act_/, ''),
+  campaignId: process.env.META_CAMPAIGN_ID || '120252066093350509', // "Video de Alcance NOVA" (cuenta Joel Sanchez Nova ADS)
+  adAccountId: (process.env.META_AD_ACCOUNT_ID || '27875349315419635').replace(/^act_/, ''),
   mediaId: process.env.IG_MEDIA_ID || '',
   keyword: (process.env.KEYWORD || 'NOVA').toLowerCase(),
 };
