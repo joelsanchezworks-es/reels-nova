@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const { campaignId, mediaId } = await resolveIds();
 
     const [camp, adsets, total, daily, media, mediaIns] = await Promise.all([
-      graph(campaignId, { fields: 'name,effective_status,objective,daily_budget,lifetime_budget,start_time,stop_time,account{currency,timezone_name}' }),
+      graph(campaignId, { fields: 'name,effective_status,objective,daily_budget,lifetime_budget,start_time,stop_time,account_id' }),
       graphAll(`${campaignId}/adsets`, { fields: 'daily_budget,lifetime_budget,effective_status', limit: 50 }, 200).catch(() => []),
       graph(`${campaignId}/insights`, { fields: INSIGHT_FIELDS, date_preset: 'maximum' }),
       graphAll(`${campaignId}/insights`, { fields: 'spend,video_thruplay_watched_actions,impressions', date_preset: 'maximum', time_increment: 1, limit: 100 }, 400),
@@ -30,6 +30,7 @@ export default async function handler(req, res) {
       graph(`${mediaId}/insights`, { metric: 'views,reach,saved,shares,total_interactions' }).catch(() => ({ data: [] })),
     ]);
 
+    const acct = await graph(`act_${camp.account_id}`, { fields: 'currency' }).catch(() => ({}));
     const t = (total.data && total.data[0]) || {};
     const ins = {};
     for (const m of mediaIns.data || []) ins[m.name] = m.values && m.values[0] ? Number(m.values[0].value) : (m.total_value ? Number(m.total_value.value) : null);
@@ -45,7 +46,7 @@ export default async function handler(req, res) {
         name: camp.name,
         status: camp.effective_status,
         objective: camp.objective,
-        currency: (camp.account && camp.account.currency) || 'EUR',
+        currency: acct.currency || 'EUR',
         startTime: camp.start_time || null,
         stopTime: camp.stop_time || null,
         dailyBudget: dailyBudgetCents ? dailyBudgetCents / 100 : null,
