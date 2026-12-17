@@ -16,7 +16,8 @@ export class MetaError extends Error {
 }
 
 export async function graph(path, params = {}) {
-  const token = process.env.META_TOKEN;
+  // Limpia lo que se suele colar al pegar: espacios, saltos de línea, comillas, 'Bearer ', 'access_token='.
+  const token = (process.env.META_TOKEN || '').trim().replace(/^['"`]+|['"`]+$/g, '').replace(/^(bearer\s+|access_token=|META_TOKEN=)/i, '').replace(/\s+/g, '');
   if (!token) throw new MetaError('Falta la variable META_TOKEN en Vercel', 503, 'NO_TOKEN');
   const url = path.startsWith('http') ? new URL(path) : new URL(`${BASE}/${path.replace(/^\//, '')}`);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') url.searchParams.set(k, typeof v === 'string' ? v : JSON.stringify(v));
