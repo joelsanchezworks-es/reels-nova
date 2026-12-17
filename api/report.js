@@ -74,6 +74,8 @@ export default async function handler(req, res) {
         impressions: num(d.impressions) ?? 0,
       })),
       reel: {
+        videoUrl: media.media_url || null,
+        thumbnail: media.thumbnail_url || null,
         permalink: media.permalink || `https://www.instagram.com/reel/${CONFIG.shortcode}/`,
         shortcode: CONFIG.shortcode,
         timestamp: media.timestamp || null,
