@@ -197,10 +197,10 @@ html,body{overflow-x:hidden}
     <div class="cm-title"><h2>Comentarios del reel</h2><span class="live-dot">En directo · se actualiza cada 2 min</span></div>
     <div class="nova-head">
       <div class="nova-big" id="n-nova">—</div>
-      <p><b>de <span id="n-total">—</span> comentarios</b> contienen la palabra <span class="kwname">NOVA</span>.<br>Coste por comentario <span class="kwname">NOVA</span> de la campaña: <b id="n-cost">—</b></p>
+      <p><b>comentarios <span class="kwname">NOVA</span> nuevos</b> desde que empezó la campaña<span id="n-since-s"></span>.<br>Coste por comentario <span class="kwname">NOVA</span>: <b id="n-cost">—</b></p>
     </div>
     <div class="cm-split">
-      <div class="hl"><b id="n-since">—</b><span>Comentarios <span class="kwname">NOVA</span> desde que empezó la campaña<br><small id="n-since-s"></small></span></div>
+      <div><b id="n-total-kw">—</b><span>Comentarios <span class="kwname">NOVA</span> en el reel desde que se publicó (<span id="n-total">—</span> en total)</span></div>
       <div><b id="n-meta">—</b><span>Comentarios atribuidos por Meta al anuncio</span></div>
     </div>
     <div class="cm-tools">
@@ -376,20 +376,19 @@ function render(reset) {
   cnt.textContent = `Mostrando ${shown} de ${nf(L.length)} comentarios`;
 }
 function updateKw() {
-  const total = all.length, k = all.filter(c => c.kw).length;
   if (!cdata) return;
-  $('n-nova').textContent = nf(k); $('n-total').textContent = nf(total);
-  set('k-kw', nf(k));
-  $('k-kw-s').textContent = total ? Math.round(k / total * 100) + ' % de los comentarios' : ' ';
-  const start = report && report.campaign.startTime ? new Date(report.campaign.startTime).getTime() : null;
-  if (start != null) {
-    const since = all.filter(c => new Date(c.ts).getTime() >= start);
-    const ks = since.filter(c => c.kw).length;
-    $('n-since').textContent = nf(ks);
-    $('n-since-s').textContent = 'de ' + nf(since.length) + ' comentarios desde el ' + new Date(start).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace('.', '');
-    $('n-cost').textContent = ks ? money(report.totals.spend / ks) : '—';
-  }
+  const total = all.length, k = all.filter(c => c.kw).length;
+  $('n-total').textContent = nf(total); $('n-total-kw').textContent = nf(k);
   if (report) $('n-meta').textContent = nf(report.totals.adComments);
+  const start = report && report.campaign.startTime ? new Date(report.campaign.startTime).getTime() : null;
+  if (start == null) return;
+  const since = all.filter(c => new Date(c.ts).getTime() >= start);
+  const ks = since.filter(c => c.kw).length;
+  $('n-nova').textContent = nf(ks);
+  $('n-since-s').textContent = ' (' + new Date(start).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace('.', '') + ')';
+  set('k-kw', nf(ks));
+  $('k-kw-s').textContent = since.length ? 'Desde el inicio · ' + Math.round(ks / since.length * 100) + ' % de los nuevos' : 'Desde el inicio de la campaña';
+  $('n-cost').textContent = ks ? money(report.totals.spend / ks) : '—';
 }
 box.addEventListener('scroll', () => {
   if (loading || shown >= list().length) return;
