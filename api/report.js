@@ -84,7 +84,7 @@ export default async function handler(req, res) {
       reel: {
         videoUrl: media.media_url || null,
         thumbnail: media.thumbnail_url || null,
-        permalink: media.permalink || `https://www.instagram.com/reel/${CONFIG.shortcode}/`,
+        permalink: `https://www.instagram.com/reel/${CONFIG.shortcode}/`,
         shortcode: CONFIG.shortcode,
         sources: { ad: !!adMediaId, organic: !!organicId && organicId !== adMediaId },
         timestamp: media.timestamp || null,
