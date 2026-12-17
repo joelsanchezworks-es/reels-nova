@@ -94,11 +94,12 @@ export async function resolveIds({ needCampaign = true } = {}) {
   if (Date.now() - cache.at < 6 * 3600e3 && cache.mediaId && (cache.campaignId || !needCampaign)) return cache;
   let campaignId = '';
   try { campaignId = await findCampaign(); } catch (e) { if (needCampaign || e.code === 'NO_TOKEN') throw e; }
-  let mediaId = CONFIG.mediaId;
-  if (!mediaId && campaignId) mediaId = await mediaFromCampaign(campaignId).catch(() => '');
-  if (!mediaId) mediaId = await mediaFromPages().catch(() => '');
-  if (!mediaId) throw new MetaError('No encuentro el reel con este token. Añade IG_MEDIA_ID en Vercel o asigna la cuenta de Instagram al usuario del sistema.', 404, 'NO_MEDIA');
-  cache = { at: Date.now(), campaignId, mediaId };
+  // El anuncio puede usar una publicación propia (distinta del reel orgánico): se leen las dos.
+  const adMediaId = campaignId ? await mediaFromCampaign(campaignId).catch(() => '') : '';
+  const organicId = CONFIG.mediaId || await mediaFromPages().catch(() => '');
+  const mediaIds = [...new Set([adMediaId, organicId].filter(Boolean))];
+  if (!mediaIds.length) throw new MetaError('No encuentro el reel con este token. Añade IG_MEDIA_ID en Vercel o asigna la cuenta de Instagram al usuario del sistema.', 404, 'NO_MEDIA');
+  cache = { at: Date.now(), campaignId, mediaId: mediaIds[0], mediaIds, adMediaId, organicId };
   return cache;
 }
 

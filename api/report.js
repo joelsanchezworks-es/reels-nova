@@ -18,16 +18,23 @@ const INSIGHT_FIELDS = [
 export default async function handler(req, res) {
   if (!checkKey(req, res)) return;
   try {
-    const { campaignId, mediaId } = await resolveIds();
+    const { campaignId, mediaId, mediaIds, adMediaId, organicId } = await resolveIds();
 
     const [camp, adsets, total, daily, media, mediaIns] = await Promise.all([
       graph(campaignId, { fields: 'name,effective_status,objective,daily_budget,lifetime_budget,start_time,stop_time,account_id' }),
       graphAll(`${campaignId}/adsets`, { fields: 'daily_budget,lifetime_budget,effective_status', limit: 50 }, 200).catch(() => []),
       graph(`${campaignId}/insights`, { fields: INSIGHT_FIELDS, date_preset: 'maximum' }),
       graphAll(`${campaignId}/insights`, { fields: 'spend,video_thruplay_watched_actions,impressions', date_preset: 'maximum', time_increment: 1, limit: 100 }, 400),
-      graph(mediaId, { fields: 'like_count,comments_count,permalink,timestamp,caption,thumbnail_url,media_url' }),
+      Promise.all(mediaIds.map(id => graph(id, { fields: 'like_count,comments_count,permalink,timestamp,thumbnail_url,media_url' }).catch(() => ({})))).then(ms => {
+        const m = { ...(ms.find((x, i) => mediaIds[i] === organicId) || ms[0]) };
+        m.media_url = m.media_url || (ms.find(x => x.media_url) || {}).media_url;
+        m.thumbnail_url = m.thumbnail_url || (ms.find(x => x.thumbnail_url) || {}).thumbnail_url;
+        m.like_count = ms.reduce((a, x) => a + (x.like_count || 0), 0);
+        m.comments_count = ms.reduce((a, x) => a + (x.comments_count || 0), 0);
+        return m;
+      }),
       // Compartidos, guardados y vistas necesitan el permiso instagram_manage_insights; si falta, se muestran con "—".
-      graph(`${mediaId}/insights`, { metric: 'views,reach,saved,shares,total_interactions' }).catch(() => ({ data: [] })),
+      graph(`${organicId || mediaId}/insights`, { metric: 'views,reach,saved,shares,total_interactions' }).catch(() => ({ data: [] })),
     ]);
 
     const acct = await graph(`act_${camp.account_id}`, { fields: 'currency' }).catch(() => ({}));
@@ -79,6 +86,7 @@ export default async function handler(req, res) {
         thumbnail: media.thumbnail_url || null,
         permalink: media.permalink || `https://www.instagram.com/reel/${CONFIG.shortcode}/`,
         shortcode: CONFIG.shortcode,
+        sources: { ad: !!adMediaId, organic: !!organicId && organicId !== adMediaId },
         timestamp: media.timestamp || null,
         likes: num(media.like_count),
         comments: num(media.comments_count),

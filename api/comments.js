@@ -4,11 +4,13 @@ import { graphAll, resolveIds, send, fail, checkKey, CONFIG } from './_lib/meta.
 export default async function handler(req, res) {
   if (!checkKey(req, res)) return;
   try {
-    const { mediaId } = await resolveIds({ needCampaign: false });
-    const raw = await graphAll(`${mediaId}/comments`, {
+    const { mediaIds } = await resolveIds({ needCampaign: false });
+    const lists = await Promise.all(mediaIds.map(id => graphAll(`${id}/comments`, {
       fields: 'id,text,timestamp,username,like_count,replies.limit(50){id}',
       limit: 50,
-    }, 20000);
+    }, 20000)));
+    const seen = new Set();
+    const raw = lists.flat().filter(c => !seen.has(c.id) && seen.add(c.id));
     const kw = CONFIG.keyword;
     const comments = raw.map(c => ({
       id: c.id,
