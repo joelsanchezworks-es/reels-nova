@@ -126,6 +126,34 @@ h2.sec{font-size:26px;margin:10px 0 16px}
 .cm-new[hidden]{display:none}
 .empty{padding:30px 10px;text-align:center;color:var(--mut);font-size:14px}
 footer button:disabled{opacity:.5;cursor:wait}
+
+@media(max-width:900px){
+  .top{grid-template-columns:1fr}
+  .top>div:first-child{max-width:420px;width:100%;margin:0 auto}
+  .cm-card .cm-box{min-height:0;height:70vh;max-height:560px}
+  .bottom{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .wrap{padding:16px 14px 32px}
+  .nav{margin-bottom:22px}
+  header{margin-bottom:18px}
+  .card{padding:16px;border-radius:18px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:12px 14px}
+  .kpi b{font-size:24px}
+  .nova-big{font-size:46px}
+  .nova-head{gap:12px}
+  .cm-tools{flex-direction:column}
+  .cm-tools input{min-width:0;width:100%}
+  .seg{align-self:flex-start}
+  .organic b{font-size:16px}
+  .row{grid-template-columns:84px 1fr 60px;gap:8px}
+  .cm li{padding:9px 10px;gap:10px}
+  .tag{display:none}
+  .cm-title{flex-direction:column;align-items:flex-start;gap:4px}
+  .pill{padding:7px 12px;font-size:12px}
+}
+html,body{overflow-x:hidden}
 </style>
 </head>
 <body>
