@@ -78,6 +78,12 @@ svg text{font-family:Inter,sans-serif}
 .nova-big{font-size:60px;font-weight:800;color:var(--red);line-height:1;letter-spacing:-.04em}
 .nova-head p{margin:0;font-size:13px;color:var(--mut)}
 .nova-head p b{color:#fff}
+.gen{margin-top:12px;background:linear-gradient(150deg,#2a0000,#110000 70%);border:1px solid rgba(255,26,26,.55);border-radius:16px;padding:12px 14px}
+.gen h3{margin:0 0 8px;font:700 13px Inter;color:#ff8a8a}
+.gen-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.gen-row b{display:block;font:700 20px 'Bricolage Grotesque',Inter,sans-serif}
+.gen-row span{font-size:11px;color:var(--mut)}
+.gen p{margin:8px 0 0;font-size:11px;color:var(--mut);text-align:center}
 .cm-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:-4px 0 16px}
 .cm-split div{background:#111;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .cm-split b{display:block;font:700 22px 'Bricolage Grotesque',Inter,sans-serif;letter-spacing:-.02em}
@@ -190,6 +196,15 @@ html,body{overflow-x:hidden}
       <div><i>💬</i><b id="o-comments">—</b><span>Comentarios</span></div>
       <div><i>📤</i><b id="o-shares">—</b><span>Compartidos</span></div>
       <div><i>🔖</i><b id="o-saved">—</b><span>Guardados</span></div>
+    </div>
+    <div class="gen">
+      <h3>Nuevo gracias a la campaña</h3>
+      <div class="gen-row">
+        <div><b id="g-likes">—</b><span>Me gusta</span></div>
+        <div><b id="g-views">—</b><span>Reproducciones</span></div>
+        <div><b id="g-saves">—</b><span>Guardados</span></div>
+      </div>
+      <p id="g-note">Datos que Meta atribuye al anuncio</p>
     </div>
     <a class="reel-link" id="reel-link" href="https://www.instagram.com/reel/DhC0fKYgzFA/" target="_blank" rel="noopener">Ver el reel en Instagram</a>
   </div>
@@ -310,6 +325,13 @@ function renderReport(d) {
   const r = d.reel;
   $('o-likes').textContent = nf(r.likes); $('o-comments').textContent = nf(r.comments);
   $('o-shares').textContent = nf(r.shares); $('o-saved').textContent = nf(r.saved);
+  const b = r.baseline || {};
+  const newLikes = b.likes != null && r.likes != null ? Math.max(0, r.likes - b.likes) : null;
+  const newViews = b.views != null && r.views != null ? Math.max(0, r.views - b.views) : null;
+  $('g-likes').textContent = nf(newLikes ?? t.adLikes);
+  $('g-views').textContent = nf(newViews ?? t.plays);
+  $('g-saves').textContent = nf(t.adSaves);
+  $('g-note').textContent = (newLikes != null || newViews != null) ? 'Comparado con el reel antes de lanzar la campaña' : 'Datos que Meta atribuye al anuncio';
   if (r.permalink) $('reel-link').href = r.permalink;
   if (r.videoUrl && !$('reel-video')) {
     const v = document.createElement('video');

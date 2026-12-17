@@ -69,6 +69,9 @@ export default async function handler(req, res) {
         views3s: act(t.actions, 'video_view'),
         thruplays: act(t.video_thruplay_watched_actions) ?? 0,
         adComments: act(t.actions, 'comment') ?? 0,
+        adLikes: act(t.actions, 'post_reaction') ?? act(t.actions, 'like') ?? 0,
+        adSaves: act(t.actions, 'onsite_conversion.post_save') ?? 0,
+        adShares: act(t.actions, 'post') ?? 0,
         costPerThruplay: act(t.cost_per_thruplay),
         p25: act(t.video_p25_watched_actions),
         p50: act(t.video_p50_watched_actions),
@@ -87,6 +90,11 @@ export default async function handler(req, res) {
         thumbnail: media.thumbnail_url || null,
         permalink: `https://www.instagram.com/reel/${CONFIG.shortcode}/`,
         shortcode: CONFIG.shortcode,
+        // Cifras del reel justo antes de lanzar la campaña (si se conocen), para calcular lo nuevo.
+        baseline: {
+          likes: process.env.BASE_LIKES ? Number(process.env.BASE_LIKES) : null,
+          views: process.env.BASE_VIEWS ? Number(process.env.BASE_VIEWS) : null,
+        },
         sources: { ad: !!adMediaId, organic: !!organicId && organicId !== adMediaId },
         timestamp: media.timestamp || null,
         likes: num(media.like_count),
