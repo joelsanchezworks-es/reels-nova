@@ -235,8 +235,8 @@ html,body{overflow-x:hidden}
 
 <section class="bottom">
   <div class="card">
-    <h2>Evolución diaria <small>Gasto y ThruPlays por día</small></h2>
-    <div class="legend"><span><i style="background:#ff1a1a"></i>Gasto (€)</span><span><i style="background:#fff"></i>ThruPlays</span></div>
+    <h2>Comentarios por día <small>Desde que empezó la campaña</small></h2>
+    <div class="legend"><span><i style="background:#ff1a1a"></i>Con <span class="kwname">NOVA</span></span><span><i style="background:#555"></i>Otros comentarios</span></div>
     <div id="chart"><p class="empty">Cargando…</p></div>
   </div>
   <div class="card">
@@ -325,11 +325,36 @@ function renderReport(d) {
   const base = Math.max(...fun.map(x => x[1]), 1);
   $('funnel').innerHTML = fun.length ? fun.map(([l, v, c]) => `<div class="row ${c || ''}"><label>${l}</label><div class="bar"><i style="width:${Math.max(1, Math.round(v / base * 100))}%"></i></div><b>${nf(v)}</b></div>`).join('') : '<p class="empty">Aún no hay reproducciones.</p>';
 
-  drawChart(d.daily.slice(-14));
   updateKw();
 }
 
 function nice(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+const TZ = 'Europe/Madrid';
+const dayKey = t => new Date(t).toLocaleDateString('en-CA', { timeZone: TZ });
+function drawComments() {
+  if (!report || !cdata) return;
+  const start = new Date(report.campaign.startTime || report.daily[0]?.date);
+  const days = [];
+  for (let k = dayKey(start), d = new Date(k + 'T12:00:00'); dayKey(d) <= dayKey(Date.now()); d.setDate(d.getDate() + 1)) days.push({ date: dayKey(d), kw: 0, other: 0 });
+  const idx = Object.fromEntries(days.map((d, i) => [d.date, i]));
+  all.forEach(c => { if (new Date(c.ts) < start) return; const i = idx[dayKey(c.ts)]; if (i == null) return; c.kw ? days[i].kw++ : days[i].other++; });
+  const list = days.slice(-14);
+  const W = 640, H = 260, pl = 40, pr = 16, pt = 22, pb = 30, iw = W - pl - pr, ih = H - pt - pb;
+  const max = nice(Math.max(1, ...list.map(d => d.kw + d.other)) * 1.15), bw = iw / list.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Comentarios por día">`;
+  for (let i = 0; i <= 4; i++) { const y = pt + ih * i / 4;
+    s += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/>`;
+    s += `<text x="${pl - 8}" y="${y + 4}" fill="#8a8a8a" font-size="10" text-anchor="end">${nf(max * (1 - i / 4))}</text>`; }
+  const every = Math.ceil(list.length / 8), w = Math.min(bw * .56, 90);
+  list.forEach((d, i) => {
+    const x = pl + bw * i + (bw - w) / 2, hk = ih * d.kw / max, ho = ih * d.other / max, lbl = dfmt(d.date);
+    if (ho) s += `<rect x="${x}" y="${pt + ih - hk - ho}" width="${w}" height="${ho}" rx="5" fill="#555"><title>${lbl}: ${d.other} otros</title></rect>`;
+    s += `<rect x="${x}" y="${pt + ih - hk}" width="${w}" height="${hk}" rx="5" fill="#ff1a1a"><title>${lbl}: ${d.kw} con ${KW}</title></rect>`;
+    s += `<text x="${x + w / 2}" y="${pt + ih - hk - ho - 6}" fill="#fff" font-size="12" font-weight="700" text-anchor="middle">${d.kw}</text>`;
+    if (i % every === 0 || i === list.length - 1) s += `<text x="${x + w / 2}" y="${H - 10}" fill="#8a8a8a" font-size="11" text-anchor="middle">${lbl}</text>`;
+  });
+  $('chart').innerHTML = s + '</svg>';
+}
 function drawChart(days) {
   if (!days.length) { $('chart').innerHTML = '<p class="empty">Aún no hay datos diarios.</p>'; return; }
   const W = 640, H = 260, pl = 44, pr = 48, pt = 14, pb = 30, iw = W - pl - pr, ih = H - pt - pb;
@@ -380,6 +405,7 @@ function updateKw() {
   const total = all.length, k = all.filter(c => c.kw).length;
   $('n-total').textContent = nf(total); $('n-total-kw').textContent = nf(k);
   if (report) $('n-meta').textContent = nf(report.totals.adComments);
+  drawComments();
   const start = report && report.campaign.startTime ? new Date(report.campaign.startTime).getTime() : null;
   if (start == null) return;
   const since = all.filter(c => new Date(c.ts).getTime() >= start);
