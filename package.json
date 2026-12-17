@@ -1,0 +1,6 @@
+{
+  "name": "reels-nova",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}

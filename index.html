@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reporte del reel · Novagency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ff1a1a;--red2:#c80000;--ink:#ffffff;--mut:#9a9a9a;--card:#0c0c0c;--line:#222;--good:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#000}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 60% 40% at 50% -5%,rgba(255,26,26,.22),transparent 70%),
+  radial-gradient(rgba(255,40,40,.35) 1px,transparent 1.4px) 0 0/34px 34px;
+  -webkit-mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 420px,transparent 900px);mask:linear-gradient(180deg,#000 0,rgba(0,0,0,.25) 420px,transparent 900px)}
+h1,h2,.kpi b,.nova-big,.organic b,.logo b{font-family:'Bricolage Grotesque',Inter,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:22px clamp(16px,5vw,80px) 40px}
+.demo{background:var(--red);color:#fff;font-weight:700;font-size:12px;text-align:center;padding:7px;letter-spacing:.03em}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.logo i{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--red);display:grid;place-items:center;font:900 17px 'Bricolage Grotesque';font-style:italic;color:#000}
+.logo b{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.logo small{display:block;font-size:9px;letter-spacing:.3em;color:var(--mut);margin-top:-2px;font-weight:600}
+.nav .tag-c{font-size:13px;color:var(--mut)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.kicker{margin:0;font-size:14px;color:#bdbdbd;font-weight:600}
+h1{margin:8px 0 6px;font-weight:700;font-size:clamp(30px,4.2vw,54px);line-height:1;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--red)}
+.sub{margin:0;color:var(--mut);font-size:15px}
+.sub b{color:#fff}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:#111;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600}
+.pill.live{background:var(--red);border-color:var(--red)}
+.pill.live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+h2{margin:0 0 18px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+h2 small{font:500 13px Inter;letter-spacing:0;color:var(--mut);margin-left:8px}
+.top{display:grid;grid-template-columns:340px 1fr;gap:20px;margin-bottom:20px}
+@media(max-width:900px){.top{grid-template-columns:1fr}}
+.phone{background:#000;border-radius:26px;padding:8px;border:1px solid #2a2a2a;box-shadow:0 0 0 1px rgba(255,26,26,.15),0 30px 80px rgba(255,0,0,.12)}
+.phone iframe{width:100%;height:560px;border:0;border-radius:20px;background:#111;display:block}
+.organic{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.organic div{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.organic i{font-style:normal;font-size:18px;display:block}
+.organic b{display:block;font-size:19px;font-weight:700;margin-top:2px}
+.organic span{font-size:11px;color:var(--mut)}
+.reel-link{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px auto 0;width:max-content;background:var(--red);color:#fff;font-weight:600;font-size:14px;text-decoration:none;border-radius:999px;padding:7px 8px 7px 20px}
+.reel-link::after{content:'↗';width:30px;height:30px;border-radius:50%;background:#000;display:grid;place-items:center;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.kpi span{font-size:12px;color:var(--mut);font-weight:600}
+.kpi b{display:block;font-size:clamp(26px,2.5vw,36px);font-weight:700;letter-spacing:-.03em;margin:6px 0 2px}
+.kpi small{font-size:12px;color:var(--mut)}
+.kpi.hl{background:linear-gradient(150deg,#3a0000,#120000 70%);border-color:rgba(255,26,26,.55)}
+.kpi.hl b{color:#fff}.kpi.hl span{color:#ff8a8a}
+.up{color:var(--good);font-weight:700}
+.right{display:flex;flex-direction:column;gap:20px}
+.funnel{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:12px;font-size:13px}
+.bar{height:26px;background:#161616;border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#5a5a5a,#8c8c8c)}
+.row.tp .bar i{background:linear-gradient(90deg,var(--red2),var(--red))}
+.row.tp label{color:#ff6b6b}
+.row b{text-align:right;font-weight:700}
+.row label{color:var(--mut);font-weight:600}
+.bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+@media(max-width:1000px){.bottom{grid-template-columns:1fr}}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--mut);margin:-8px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+svg text{font-family:Inter,sans-serif}
+.nova-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.nova-big{font-size:60px;font-weight:800;color:var(--red);line-height:1;letter-spacing:-.04em}
+.nova-head p{margin:0;font-size:13px;color:var(--mut)}
+.nova-head p b{color:#fff}
+.cm{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;max-height:380px;overflow:auto}
+.cm li{display:flex;gap:12px;align-items:flex-start;background:#111;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:#262626;border:2px solid var(--red)}
+.cm .u{font-weight:700;font-size:13px}
+.cm .t{font-size:11px;color:var(--mut);margin-left:6px;font-weight:500}
+.cm p{margin:3px 0 0;font-size:14px}
+.kw{background:var(--red);color:#fff;font-weight:800;padding:0 5px;border-radius:4px}
+.tag{margin-left:auto;font-size:11px;font-weight:700;color:#ff6b6b;white-space:nowrap}
+footer{margin-top:26px;text-align:center;font-size:12px;color:var(--mut)}
+footer button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:7px 16px;font:600 12px Inter;cursor:pointer;margin-left:6px}
+.cm-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.live-dot{font-size:12px;color:var(--mut);font-weight:600}
+.live-dot::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px;animation:p 1.6s infinite}
+.cm-tools{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cm-tools input{flex:1;min-width:160px;background:#111;border:1px solid var(--line);border-radius:999px;color:#fff;padding:10px 16px;font:500 13px Inter;outline:none}
+.cm-tools input:focus{border-color:var(--red)}
+.seg{display:flex;background:#111;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{background:none;border:0;color:var(--mut);font:600 12px Inter;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--red);color:#fff}
+.cm-box{position:relative;height:460px;overflow:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.cm-new{position:sticky;top:6px;z-index:2;display:block;margin:0 auto 8px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:700 12px Inter;cursor:pointer;box-shadow:0 8px 24px rgba(255,0,0,.35);animation:drop .35s ease}
+@keyframes drop{from{transform:translateY(-12px);opacity:0}}
+.cm li.fresh{animation:flash 2.4s ease}
+@keyframes flash{0%{background:#3a0000;border-color:var(--red)}100%{background:#111}}
+.cm li.dim .tag{display:none}
+.cm .meta{display:flex;gap:14px;margin-top:5px;font-size:11px;color:var(--mut)}
+.cm-more{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;font-size:12px;color:var(--mut)}
+.cm-more.done .spin{display:none}
+.spin{width:14px;height:14px;border:2px solid #333;border-top-color:var(--red);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.cm-count{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}
+mark{background:#fff;color:#000;border-radius:3px;padding:0 2px}
+.cm{max-height:none;overflow:visible}
+.top{grid-template-columns:360px 1fr;align-items:stretch}
+.cm-card{display:flex;flex-direction:column;min-height:0}
+.cm-card .cm-box{flex:1;height:auto;min-height:420px;max-height:640px}
+.metrics{margin-bottom:20px}
+h2.sec{font-size:26px;margin:10px 0 16px}
+.bottom{grid-template-columns:1.3fr 1fr;align-items:start}
+
+.notice{background:#1a0000;border:1px solid rgba(255,26,26,.5);border-radius:16px;padding:16px 20px;margin-bottom:20px;font-size:14px;color:#ffd0d0}
+.notice b{color:#fff}
+.skel{color:#444!important}
+.kpi b.skel::after{content:'—'}
+.av img{width:100%;height:100%;border-radius:50%}
+.cm-new[hidden]{display:none}
+.empty{padding:30px 10px;text-align:center;color:var(--mut);font-size:14px}
+footer button:disabled{opacity:.5;cursor:wait}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="nav"><a class="logo" href="https://www.novagency.es/" target="_blank" rel="noopener"><i>N</i><span><b>nova</b><small>AGENCY</small></span></a><span class="tag-c">Reporte para cliente</span></div>
+
+<div class="notice" id="notice" hidden></div>
+
+<header>
+  <div>
+    <p class="kicker">Reporte de campaña · Instagram Reel</p>
+    <h1>Campaña <em>ThruPlay</em> del reel</h1>
+    <p class="sub" id="sub">Objetivo: que más gente vea el reel completo y comente <b class="kwname">NOVA</b></p>
+  </div>
+  <div class="pills">
+    <span class="pill" id="p-status">Cargando…</span>
+    <span class="pill">Interacción · ThruPlay</span>
+    <span class="pill" id="p-budget" hidden></span>
+  </div>
+</header>
+
+<section class="top">
+  <div>
+    <div class="phone">
+      <iframe id="reel-frame" src="https://www.instagram.com/reel/DhC0fKYgzFA/embed/" title="Reel de Instagram" loading="lazy" allowtransparency="true"></iframe>
+    </div>
+    <div class="organic">
+      <div><i>❤️</i><b id="o-likes">—</b><span>Me gusta</span></div>
+      <div><i>💬</i><b id="o-comments">—</b><span>Comentarios</span></div>
+      <div><i>📤</i><b id="o-shares">—</b><span>Compartidos</span></div>
+      <div><i>🔖</i><b id="o-saved">—</b><span>Guardados</span></div>
+    </div>
+    <a class="reel-link" id="reel-link" href="https://www.instagram.com/reel/DhC0fKYgzFA/" target="_blank" rel="noopener">Ver el reel en Instagram</a>
+  </div>
+  <div class="card cm-card">
+    <div class="cm-title"><h2>Comentarios del reel</h2><span class="live-dot">En directo · se actualiza cada 2 min</span></div>
+    <div class="nova-head">
+      <div class="nova-big" id="n-nova">—</div>
+      <p><b>de <span id="n-total">—</span> comentarios</b> contienen la palabra <span class="kwname">NOVA</span>.<br>Coste por comentario <span class="kwname">NOVA</span>: <b id="n-cost">—</b></p>
+    </div>
+    <div class="cm-tools">
+      <input id="cm-q" type="search" placeholder="Buscar en los comentarios…" aria-label="Buscar comentarios">
+      <div class="seg" role="tablist">
+        <button type="button" class="on" data-f="kw">Solo <span class="kwname">NOVA</span></button>
+        <button type="button" data-f="all">Todos</button>
+      </div>
+    </div>
+    <div class="cm-box" id="cm-box">
+      <button type="button" class="cm-new" id="cm-new" hidden></button>
+      <ul class="cm" id="comments"></ul>
+      <div class="cm-more" id="cm-more"><span class="spin"></span><span>Cargando comentarios…</span></div>
+    </div>
+    <p class="cm-count" id="cm-count"></p>
+  </div>
+</section>
+
+<section class="metrics">
+  <h2 class="sec">Resultados de la campaña <small id="range" style="font:500 13px Inter;color:var(--mut)"></small></h2>
+  <div class="kpis">
+    <div class="kpi hl"><span>Importe gastado</span><b id="k-spend" class="skel"></b><small id="k-spend-s">&nbsp;</small></div>
+    <div class="kpi hl"><span>ThruPlays</span><b id="k-tp" class="skel"></b><small id="k-tp-s">&nbsp;</small></div>
+    <div class="kpi"><span>Coste por ThruPlay</span><b id="k-cpt" class="skel"></b><small id="k-cpt-s">&nbsp;</small></div>
+    <div class="kpi"><span>Comentarios <span class="kwname">NOVA</span></span><b id="k-kw" class="skel"></b><small id="k-kw-s">&nbsp;</small></div>
+    <div class="kpi"><span>Alcance</span><b id="k-reach" class="skel"></b><small>Personas únicas</small></div>
+    <div class="kpi"><span>Impresiones</span><b id="k-imp" class="skel"></b><small id="k-imp-s">&nbsp;</small></div>
+    <div class="kpi"><span>Reproducciones</span><b id="k-plays" class="skel"></b><small id="k-plays-s">&nbsp;</small></div>
+    <div class="kpi"><span>CPM</span><b id="k-cpm" class="skel"></b><small>Coste por 1.000 impresiones</small></div>
+  </div>
+</section>
+
+<section class="bottom">
+  <div class="card">
+    <h2>Evolución diaria <small>Gasto y ThruPlays por día</small></h2>
+    <div class="legend"><span><i style="background:#ff1a1a"></i>Gasto (€)</span><span><i style="background:#fff"></i>ThruPlays</span></div>
+    <div id="chart"><p class="empty">Cargando…</p></div>
+  </div>
+  <div class="card">
+    <h2>¿Hasta dónde ven el reel? <small>Personas que llegan a cada punto del vídeo</small></h2>
+    <div class="funnel" id="funnel"><p class="empty">Cargando…</p></div>
+  </div>
+</section>
+
+<footer><span id="upd">Cargando datos…</span> · se actualiza solo cada 10 min <button type="button" id="refresh">Actualizar ahora</button></footer>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const KEY = new URLSearchParams(location.search).get('k');
+const api = p => '/api/' + p + (KEY ? '?k=' + encodeURIComponent(KEY) : '');
+const nf = (v, d = 0) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+let CUR = 'EUR';
+const money = (v, d = 2) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('es-ES', { style: 'currency', currency: CUR, minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const set = (id, txt) => { const el = $(id); el.textContent = txt; el.classList.remove('skel'); };
+const dfmt = iso => new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '');
+let KW = 'NOVA', report = null, cdata = null;
+
+function notice(msg) { const n = $('notice'); n.innerHTML = msg; n.hidden = !msg; }
+function errMsg(e) {
+  if (e && e.code === 'NO_TOKEN') return '<b>Panel pendiente de conectar.</b> Falta guardar el token de Meta en Vercel (variable <b>META_TOKEN</b>). En cuanto esté, los datos aparecen aquí solos.';
+  return '<b>No se han podido leer los datos de Meta.</b> ' + esc((e && e.error) || 'Inténtalo en unos minutos.');
+}
+async function getJSON(p) {
+  const r = await fetch(api(p), { cache: 'no-store' });
+  const j = await r.json().catch(() => ({ error: 'Respuesta no válida' }));
+  if (!r.ok) throw j;
+  return j;
+}
+
+// ---------- Métricas ----------
+function renderReport(d) {
+  report = d; CUR = d.campaign.currency || 'EUR';
+  document.querySelectorAll('.kwname').forEach(el => el.textContent = d.keyword);
+  const st = d.campaign.status;
+  const live = st === 'ACTIVE';
+  const ps = $('p-status'); ps.textContent = live ? 'Activa' : st === 'PAUSED' || st === 'CAMPAIGN_PAUSED' ? 'En pausa' : st === 'ARCHIVED' ? 'Finalizada' : st.charAt(0) + st.slice(1).toLowerCase().replace(/_/g, ' ');
+  ps.classList.toggle('live', live);
+  if (d.campaign.dailyBudget) { $('p-budget').textContent = 'Presupuesto ' + money(d.campaign.dailyBudget, 0).replace(/\s/g, ' ') + '/día'; $('p-budget').hidden = false; }
+  else if (d.campaign.lifetimeBudget) { $('p-budget').textContent = 'Presupuesto total ' + money(d.campaign.lifetimeBudget, 0); $('p-budget').hidden = false; }
+  const since = d.daily.length ? d.daily[0].date : (d.campaign.startTime || '').slice(0, 10);
+  $('range').textContent = since ? 'Desde el ' + dfmt(since) + ' hasta hoy' : '';
+  $('sub').innerHTML = 'Objetivo: que más gente vea el reel completo y comente <b class="kwname">' + esc(d.keyword) + '</b>' + (since ? ' · Desde el ' + dfmt(since) : '');
+
+  const t = d.totals;
+  set('k-spend', money(t.spend));
+  const planned = d.campaign.lifetimeBudget || (d.campaign.dailyBudget && d.daily.length ? d.campaign.dailyBudget * d.daily.length : null);
+  $('k-spend-s').textContent = planned ? 'de ' + money(planned, 0) + ' presupuestados' : 'Inversión publicitaria';
+  set('k-tp', nf(t.thruplays));
+  const dl = d.daily, n = dl.length;
+  if (n >= 2 && dl[n - 2].thruplays > 0) {
+    const ch = Math.round((dl[n - 1].thruplays / dl[n - 2].thruplays - 1) * 100);
+    $('k-tp-s').innerHTML = '<span class="' + (ch >= 0 ? 'up' : '') + '">' + (ch >= 0 ? '▲ ' : '▼ ') + Math.abs(ch) + ' % vs ayer</span>';
+  } else $('k-tp-s').textContent = 'Reproducciones de 15 s o completas';
+  const cpt = t.costPerThruplay ?? (t.thruplays ? t.spend / t.thruplays : null);
+  set('k-cpt', money(cpt, cpt != null && cpt < 0.1 ? 3 : 2));
+  $('k-cpt-s').textContent = cpt != null && cpt < 0.01 ? 'Menos de 1 céntimo' : 'Por cada ThruPlay';
+  set('k-reach', nf(t.reach));
+  set('k-imp', nf(t.impressions));
+  $('k-imp-s').textContent = t.frequency ? 'Frecuencia ' + nf(t.frequency, 2) : ' ';
+  set('k-plays', nf(t.plays));
+  $('k-plays-s').textContent = t.views3s != null ? 'Reproducciones de 3 s: ' + nf(t.views3s) : ' ';
+  set('k-cpm', money(t.cpm));
+
+  const r = d.reel;
+  $('o-likes').textContent = nf(r.likes); $('o-comments').textContent = nf(r.comments);
+  $('o-shares').textContent = nf(r.shares); $('o-saved').textContent = nf(r.saved);
+  if (r.permalink) $('reel-link').href = r.permalink;
+
+  // Embudo de retención
+  const fun = [['Reproducciones', t.plays], ['25 %', t.p25], ['50 %', t.p50], ['75 %', t.p75], ['ThruPlay', t.thruplays, 'tp'], ['100 %', t.p100]].filter(x => x[1] != null);
+  const base = Math.max(...fun.map(x => x[1]), 1);
+  $('funnel').innerHTML = fun.length ? fun.map(([l, v, c]) => `<div class="row ${c || ''}"><label>${l}</label><div class="bar"><i style="width:${Math.max(1, Math.round(v / base * 100))}%"></i></div><b>${nf(v)}</b></div>`).join('') : '<p class="empty">Aún no hay reproducciones.</p>';
+
+  drawChart(d.daily.slice(-14));
+  updateKw();
+}
+
+function nice(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+function drawChart(days) {
+  if (!days.length) { $('chart').innerHTML = '<p class="empty">Aún no hay datos diarios.</p>'; return; }
+  const W = 640, H = 260, pl = 44, pr = 48, pt = 14, pb = 30, iw = W - pl - pr, ih = H - pt - pb;
+  const maxS = nice(Math.max(...days.map(d => d.spend)) * 1.1), maxT = nice(Math.max(...days.map(d => d.thruplays)) * 1.1), bw = iw / days.length;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gasto y ThruPlays por día">`;
+  for (let i = 0; i <= 4; i++) {
+    const y = pt + ih * i / 4;
+    s += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/>`;
+    s += `<text x="${pl - 8}" y="${y + 4}" fill="#8a8a8a" font-size="10" text-anchor="end">${nf(maxS * (1 - i / 4), maxS < 8 ? 1 : 0)}€</text>`;
+    s += `<text x="${W - pr + 8}" y="${y + 4}" fill="#ffffff" font-size="10">${nf(maxT * (1 - i / 4))}</text>`;
+  }
+  const pts = [], every = Math.ceil(days.length / 8);
+  days.forEach((d, i) => {
+    const x = pl + bw * i, h = ih * d.spend / maxS;
+    s += `<rect x="${x + bw * .22}" y="${pt + ih - h}" width="${bw * .56}" height="${h}" rx="5" fill="#ff1a1a" opacity=".9"><title>${dfmt(d.date)}: ${money(d.spend)}</title></rect>`;
+    if (i % every === 0 || i === days.length - 1) s += `<text x="${x + bw / 2}" y="${H - 10}" fill="#8a8a8a" font-size="11" text-anchor="middle">${dfmt(d.date)}</text>`;
+    pts.push([x + bw / 2, pt + ih - ih * d.thruplays / maxT, d.thruplays, dfmt(d.date)]);
+  });
+  if (pts.length > 1) s += `<polyline points="${pts.map(p => p[0] + ',' + p[1]).join(' ')}" fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>`;
+  pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#ffffff" stroke="#000" stroke-width="2"><title>${p[3]}: ${nf(p[2])} ThruPlays</title></circle>`);
+  $('chart').innerHTML = s + '</svg>';
+}
+
+// ---------- Comentarios ----------
+let all = [], known = new Set(), pending = [], filter = 'kw', q = '', shown = 0, loading = false;
+const PAGE = 20;
+const box = $('cm-box'), ul = $('comments'), more = $('cm-more'), cnt = $('cm-count'), newBtn = $('cm-new');
+const ago = iso => { const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 1 ? 'ahora' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : `hace ${Math.floor(m / 1440)} d`; };
+function fmt(t) {
+  let s = esc(t);
+  if (q) { const r = new RegExp('(' + esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'); s = s.replace(r, '<mark>$1</mark>'); }
+  return s.replace(new RegExp(KW, 'ig'), m => `<span class="kw">${m}</span>`);
+}
+const list = () => all.filter(c => (filter === 'all' || c.kw) && (!q || (c.t + ' ' + c.u).toLowerCase().includes(q.toLowerCase())));
+const li = (c, fresh) => `<li class="${c.kw ? '' : 'dim'}${fresh ? ' fresh' : ''}"><div class="av">${esc((c.u[0] || '?').toUpperCase())}</div><div style="flex:1;min-width:0"><span class="u">@${esc(c.u)}</span><span class="t">${ago(c.ts)}</span><p style="overflow-wrap:anywhere">${fmt(c.t)}</p><div class="meta"><span>♥ ${c.likes}</span>${c.rep ? `<span>${c.rep} respuesta${c.rep > 1 ? 's' : ''}</span>` : ''}</div></div><span class="tag">✓ ${esc(KW)}</span></li>`;
+function render(reset) {
+  const L = list();
+  if (reset) { shown = 0; ul.innerHTML = ''; box.scrollTop = 0; }
+  const next = L.slice(shown, shown + PAGE);
+  ul.insertAdjacentHTML('beforeend', next.map(c => li(c)).join('')); shown += next.length;
+  const done = shown >= L.length;
+  more.classList.toggle('done', done);
+  more.lastChild.textContent = done ? (L.length ? 'Ya están todos los comentarios' : (all.length ? 'No hay comentarios que coincidan' : 'Todavía no hay comentarios')) : 'Cargando más comentarios…';
+  cnt.textContent = `Mostrando ${shown} de ${nf(L.length)} comentarios`;
+}
+function updateKw() {
+  const total = all.length, k = all.filter(c => c.kw).length;
+  if (!cdata) return;
+  $('n-nova').textContent = nf(k); $('n-total').textContent = nf(total);
+  set('k-kw', nf(k));
+  $('k-kw-s').textContent = total ? Math.round(k / total * 100) + ' % de los comentarios' : ' ';
+  $('n-cost').textContent = report && k ? money(report.totals.spend / k) : '—';
+}
+box.addEventListener('scroll', () => {
+  if (loading || shown >= list().length) return;
+  if (box.scrollTop + box.clientHeight > box.scrollHeight - 80) { loading = true; setTimeout(() => { render(false); loading = false; }, 250); }
+});
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); filter = b.dataset.f; render(true); showNew(); });
+let qt; $('cm-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim(); render(true); }, 200); });
+
+function showNew() {
+  const n = pending.filter(c => filter === 'all' || c.kw).length;
+  if (!n) { newBtn.hidden = true; return; }
+  newBtn.textContent = `↑ ${n} comentario${n > 1 ? 's' : ''} nuevo${n > 1 ? 's' : ''}`; newBtn.hidden = false;
+}
+newBtn.onclick = () => {
+  const add = pending.filter(c => (filter === 'all' || c.kw) && (!q || (c.t + ' ' + c.u).toLowerCase().includes(q.toLowerCase())));
+  all = pending.concat(all); pending = [];
+  newBtn.hidden = true;
+  ul.insertAdjacentHTML('afterbegin', add.map(c => li(c, true)).join('')); shown += add.length;
+  box.scrollTo({ top: 0, behavior: 'smooth' });
+  cnt.textContent = `Mostrando ${shown} de ${nf(list().length)} comentarios`;
+  updateKw();
+};
+
+async function loadComments(first) {
+  const d = await getJSON('comments');
+  KW = d.keyword || KW; cdata = d;
+  if (first || !all.length) {
+    all = d.comments; known = new Set(all.map(c => c.id)); render(true);
+  } else {
+    const fresh = d.comments.filter(c => !known.has(c.id) && !pending.some(p => p.id === c.id));
+    fresh.forEach(c => known.add(c.id));
+    pending = fresh.concat(pending); showNew();
+  }
+  updateKw();
+}
+
+// ---------- Carga y refresco ----------
+let lastReport = 0;
+async function loadAll(force) {
+  const btn = $('refresh'); btn.disabled = true;
+  const jobs = [];
+  if (force || Date.now() - lastReport > 9.5 * 60e3) jobs.push(getJSON('report').then(d => { renderReport(d); lastReport = Date.now(); }));
+  jobs.push(loadComments(!cdata));
+  const res = await Promise.allSettled(jobs);
+  const bad = res.find(r => r.status === 'rejected');
+  notice(bad ? errMsg(bad.reason) : '');
+  if (bad && !cdata) { more.classList.add('done'); more.lastChild.textContent = 'Comentarios no disponibles todavía'; }
+  $('upd').textContent = 'Actualizado hoy a las ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  btn.disabled = false;
+}
+$('refresh').onclick = () => loadAll(true);
+loadAll(true);
+setInterval(() => loadAll(false), 2 * 60e3);
+})();
+</script>
+</body>
+</html>
