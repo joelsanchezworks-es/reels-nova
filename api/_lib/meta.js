@@ -87,8 +87,10 @@ async function findInIgUser(ig) {
 
 // La cuenta de Instagram que publica el anuncio suele ser la misma del reel.
 async function mediaFromAdActor(campaignId) {
-  const ads = await graph(`${campaignId}/ads`, { fields: 'creative{instagram_user_id,effective_instagram_media_id}', limit: 25 });
+  const ads = await graph(`${campaignId}/ads`, { fields: 'creative{instagram_user_id,effective_instagram_media_id,source_instagram_media_id}', limit: 25 });
   const seen = new Set();
+  // Publicación original de la que se creó el anuncio.
+  for (const ad of ads.data || []) { const src = ad.creative && ad.creative.source_instagram_media_id; if (src) return src; }
   for (const ad of ads.data || []) {
     const cr = ad.creative || {};
     let ig = cr.instagram_user_id;
