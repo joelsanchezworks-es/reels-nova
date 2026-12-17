@@ -92,7 +92,7 @@ async function mediaFromPages() {
 export async function resolveIds({ needCampaign = true } = {}) {
   if (Date.now() - cache.at < 6 * 3600e3 && cache.mediaId && (cache.campaignId || !needCampaign)) return cache;
   let campaignId = '';
-  try { campaignId = await findCampaign(); } catch (e) { if (needCampaign) throw e; }
+  try { campaignId = await findCampaign(); } catch (e) { if (needCampaign || e.code === 'NO_TOKEN') throw e; }
   let mediaId = CONFIG.mediaId;
   if (!mediaId && campaignId) mediaId = await mediaFromCampaign(campaignId).catch(() => '');
   if (!mediaId) mediaId = await mediaFromPages().catch(() => '');
