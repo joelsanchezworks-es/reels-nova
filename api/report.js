@@ -96,7 +96,7 @@ export default async function handler(req, res) {
         shares: ins.shares ?? null,
       },
     };
-    send(res, 200, body, 300);
+    send(res, 200, body, 120);
   } catch (e) {
     fail(res, e);
   }

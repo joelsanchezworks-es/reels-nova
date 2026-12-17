@@ -236,7 +236,7 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
-<footer><span id="upd">Cargando datos…</span> · se actualiza solo cada 10 min <button type="button" id="refresh">Actualizar ahora</button></footer>
+<footer><span id="upd">Cargando datos…</span> · se actualiza solo cada 2 min <button type="button" id="refresh">Actualizar ahora</button></footer>
 </div>
 
 <script>
@@ -414,7 +414,7 @@ let lastReport = 0;
 async function loadAll(force) {
   const btn = $('refresh'); btn.disabled = true;
   const jobs = [];
-  if (force || Date.now() - lastReport > 9.5 * 60e3) jobs.push(getJSON('report').then(d => { renderReport(d); lastReport = Date.now(); }));
+  if (force || Date.now() - lastReport > 110e3) jobs.push(getJSON('report').then(d => { renderReport(d); lastReport = Date.now(); }));
   jobs.push(loadComments(!cdata));
   const res = await Promise.allSettled(jobs);
   const bad = res.find(r => r.status === 'rejected');
