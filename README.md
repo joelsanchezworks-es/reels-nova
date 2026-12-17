@@ -21,3 +21,5 @@ Permisos del token: `ads_read`, `read_insights`, `instagram_basic`, `instagram_m
 Sin `instagram_manage_insights` el panel funciona, pero "Compartidos" y "Guardados" salen como "—".
 
 Tras cambiar una variable hay que volver a desplegar (Deployments → Redeploy).
+
+Enlace en producción: https://reels-paid-nova.vercel.app (proyecto Vercel reels-paid-nova).
