@@ -92,7 +92,8 @@ export default async function handler(req, res) {
         shortcode: CONFIG.shortcode,
         // Cifras del reel justo antes de lanzar la campaña (si se conocen), para calcular lo nuevo.
         baseline: {
-          likes: process.env.BASE_LIKES ? Number(process.env.BASE_LIKES) : null,
+          likes: Number(process.env.BASE_LIKES || 85),
+          saved: Number(process.env.BASE_SAVED || 125),
           views: process.env.BASE_VIEWS ? Number(process.env.BASE_VIEWS) : null,
         },
         sources: { ad: !!adMediaId, organic: !!organicId && organicId !== adMediaId },

@@ -337,8 +337,9 @@ function renderReport(d) {
   const newViews = b.views != null && r.views != null ? Math.max(0, r.views - b.views) : null;
   $('g-likes').textContent = nf(newLikes ?? t.adLikes);
   $('g-views').textContent = nf(newViews ?? t.plays);
-  $('g-saves').textContent = nf(t.adSaves);
-  $('g-note').textContent = (newLikes != null || newViews != null) ? 'Comparado con el reel antes de lanzar la campaña' : 'Datos que Meta atribuye al anuncio';
+  const newSaves = b.saved != null && r.saved != null ? Math.max(0, r.saved - b.saved) : null;
+  $('g-saves').textContent = nf(newSaves ?? t.adSaves);
+  $('g-note').textContent = (newLikes != null || newSaves != null) ? 'Desde el inicio de la campaña (partíamos de ' + nf(b.likes) + ' me gusta y ' + nf(b.saved) + ' guardados)' : 'Datos que Meta atribuye al anuncio';
   if (r.permalink) $('reel-link').href = r.permalink;
   if (r.videoUrl && !$('reel-video')) {
     const v = document.createElement('video');
