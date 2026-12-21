@@ -23,3 +23,7 @@ Sin `instagram_manage_insights` el panel funciona, pero "Compartidos" y "Guardad
 Tras cambiar una variable hay que volver a desplegar (Deployments → Redeploy).
 
 Enlace en producción: https://reels-paid-nova.vercel.app (proyecto Vercel reels-paid-nova).
+
+## App de TV
+
+`/tv.apk` es la app de Android TV del directo (instalable desde el navegador de la tele). No contiene claves ni datos: pide la contraseña del panel al abrirla.
